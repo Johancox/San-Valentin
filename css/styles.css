@@ -1,0 +1,119 @@
+:root{
+  --bg1:#ffd6e0;
+  --bg2:#f7a1b0;
+  --card:#ffffffd9;
+  --text:#2b2b2b;
+  --rose:#ff3b6b;
+  --rose2:#e92d5c;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+  color:var(--text);
+  overflow:hidden;
+}
+
+/* Tarjeta */
+.card{
+  width:min(520px, 92vw);
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  border: 1px solid #ffffff70;
+  border-radius: 26px;
+  padding: 22px 20px;
+  box-shadow: 0 18px 55px rgba(0,0,0,.18);
+  text-align:center;
+  position:relative;
+}
+
+.photo{
+  width:100%;
+  max-height: 380px;      /* más grande */
+  object-fit: contain;    /* NO recorta la imagen */
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.18);
+  margin-bottom: 18px;
+  background: #fff;
+  padding: 6px;
+
+}
+
+
+h1{
+  margin: 10px 0 8px;
+  font-size: 24px;
+}
+
+.sub{
+  margin: 0 0 16px;
+  line-height: 1.5;
+  opacity: .92;
+}
+
+.buttons{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin: 10px 0 6px;
+}
+
+.btn{
+  border:none;
+  padding: 12px 16px;
+  border-radius: 16px;
+  cursor:pointer;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgba(0,0,0,.12);
+  transition: transform .08s ease, background .2s ease;
+}
+
+.btn:active{ transform: scale(.98); }
+
+.yes{
+  background: var(--rose);
+  color: white;
+}
+.yes:hover{ background: var(--rose2); }
+
+.no{
+  background: #f1f1f1;
+  color:#444;
+  position: relative; /* importante para que se mueva bien */
+}
+
+/* Respuesta */
+.response{
+  min-height: 28px;
+  margin-top: 10px;
+  font-weight: 800;
+  color: var(--rose2);
+}
+
+/* Corazones */
+#heartsLayer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+
+.heart{
+  position:absolute;
+  top:-30px;
+  animation: fall linear forwards;
+  filter: drop-shadow(0 6px 8px rgba(0,0,0,.15));
+}
+
+@keyframes fall{
+  to{
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0.95;
+  }
+}
